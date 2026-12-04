@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.3.19
+
+- La ficha del plugin (README y descripción) pasa a inglés, con una sección en español, y declara qué
+  conecta y qué envía. El árbol ya no lleva el archivo `VERSION`: la versión está en
+  `.claude-plugin/plugin.json`. En la skill, el ejemplo de `psql` usa `<usuario>` y `<base>` y nombra
+  las variables del contenedor sin `$`; sigue en solo lectura.
+
 ## 0.3.9
 
 - Empaquetado: ícono declarado en Codex y Cursor, y el cuadrado de la marca sin esquinas transparentes. La skill no cambia.

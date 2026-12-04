@@ -1,8 +1,8 @@
 {
   "name": "weppa",
   "displayName": "Weppa",
-  "version": "0.3.18",
-  "description": "Opera las apps de tu cuenta de Weppa desde tu agente: estado, logs, reinicios, copias y dominio, por el MCP de Weppa.",
+  "version": "0.3.19",
+  "description": "Deploy and operate your Weppa apps, websites and automations from Claude: status, logs, domains, backups and account-scoped actions.",
   "author": {
     "name": "Weppa",
     "url": "https://weppa.co"
@@ -26,7 +26,7 @@
   "metadata": {
     "skills": {
       "use-weppa": {
-        "digest": "sha256:92a9df78e6e3e37568a741c5e4bb83e4ec18a72c1c48d462a0d2c1581095d42d"
+        "digest": "sha256:fe951d916e2fa5d2a9f84ce8301e30b27afcd552f9a5c78829c991cca8e711f0"
       }
     }
   }

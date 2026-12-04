@@ -101,8 +101,8 @@ repites uno que ya existe.
 Investiga antes de rendirte o pedir soporte, aun sin etiqueta, con `legacy-*` o App propia.
 1. Ante un objetivo, elige y ejecuta tú las lecturas: estado, eventos, describe y logs. `not-declared`, receta ausente o logs truncados
    no cierran el diagnóstico. Usa `pods_exec` para configuración sin claves y registros reales
-   (`tail` o `grep` del archivo de log), y el cliente de la base dentro del contenedor en solo lectura:
-   `psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c 'BEGIN READ ONLY; SELECT count(*) FROM pg_catalog.pg_tables; ROLLBACK;'`.
+   (`tail` o `grep` del archivo de log), y la base en el contenedor, en solo lectura (usuario y base:
+   `POSTGRES_USER`, `POSTGRES_DB`): `psql -U <usuario> -d <base> -c 'BEGIN READ ONLY; SELECT count(*) FROM pg_catalog.pg_tables; ROLLBACK;'`.
    No imprimas variables; acota filas y ventana.
 2. Nunca `env`, `printenv`, `/proc/*/environ`, `set -x` ni leer archivos con contraseñas
    (`admin_passwd` en `odoo.conf`) enteros con ningún comando (`cat`, `grep`, `sed`, `head`). Filtra solo campos sin secretos;

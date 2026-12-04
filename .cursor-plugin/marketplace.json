@@ -7,7 +7,7 @@
     {
       "name": "weppa",
       "source": "./",
-      "description": "Opera las apps de tu cuenta de Weppa desde tu agente: estado, logs, reinicios, copias y dominio, por el MCP de Weppa."
+      "description": "Deploy and operate your Weppa apps, websites and automations from Claude: status, logs, domains, backups and account-scoped actions."
     }
   ]
 }

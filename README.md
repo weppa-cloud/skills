@@ -1,68 +1,78 @@
-# Skills de Weppa
+# Weppa skills
 
-Skill y plugin para que tu agente (Claude Code, Codex, Cursor u otro compatible con
-[Agent Skills](https://agentskills.io)) opere las apps de tu cuenta de [Weppa](https://weppa.co)
-por el MCP de Weppa (`https://mcp.weppa.co/mcp`).
+Deploy and operate your Weppa apps, websites and automations from Claude: status, logs, domains,
+backups and account-scoped actions. This repository is the Weppa plugin for Claude Code (also for
+Codex, Cursor and any agent compatible with [Agent Skills](https://agentskills.io)): the `use-weppa`
+skill plus the [Weppa](https://weppa.co) MCP server (`https://mcp.weppa.co/mcp`).
 
-Con la skill `use-weppa`, tu agente puede:
+With the `use-weppa` skill, your agent can:
 
-- decirte cómo están tus apps, leer sus logs y diagnosticar por qué una no carga;
-- reiniciar, pausar, reanudar y bajar de tamaño una app;
-- pedir una copia protegida y darte un enlace para descargar tus datos;
-- conectar tu dominio y publicar tu Weppa Site;
-- preparar lo que tú confirmas en el visor: crear, borrar, restaurar, duplicar o subir de tamaño.
+- tell you how your apps are doing, read their logs and find out why one is down;
+- restart, pause, resume and scale down an app;
+- take a protected backup and give you a link to download your data;
+- connect your domain and publish your Weppa Site;
+- prepare what you confirm in Weppa: create, delete, restore, duplicate or scale up.
 
-Tu agente nunca ve el valor de tus claves y nunca toca otra cuenta. Lo que destruye datos o genera
-un cobro lo confirmas tú en el visor.
+## What the plugin connects to and sends
 
-## Lo más fácil: que lo instale tu agente
+- **One connection only:** the Weppa MCP server at `https://mcp.weppa.co/mcp`, over HTTPS, signed in with OAuth.
+  You sign in in your browser, choose the account and the permission («Solo mirar», read-only, is
+  preselected) and authorize. No API key is needed.
+- **Links for you to confirm:** the skill gives you links to `visor.weppa.co`, where you confirm in
+  your browser what deletes data or costs money.
+- **No local credentials, no third parties:** the plugin does not read keys, tokens or environment
+  variables from your machine, and it sends no data to third parties.
+- **Only your authorized account:** the tools act only inside the Weppa account you authorized, with
+  the permission you granted. Your agent never sees the value of your secrets and never touches
+  another account.
 
-Copia esto en tu agente:
+Do not paste passwords, keys or codes into the agent chat: they are not needed. You can see and
+revoke every access at https://visor.weppa.co/agent/tokens.
 
-> Conéctame a Weppa siguiendo las instrucciones de https://visor.weppa.co/agent-setup/prompt.md.
-> Haz la configuración que puedas y guíame únicamente en los pasos que necesiten mi intervención.
+## The easiest way: let your agent install it
 
-Tu agente instala la skill y el MCP con los comandos de abajo y te pide solo que inicies sesión en
-Weppa y autorices.
+Copy this into your agent:
 
-## El MCP de Weppa: OAuth, sin claves
+> Connect me to Weppa following the instructions at https://visor.weppa.co/agent-setup/prompt.md.
+> Do all the setup you can and only guide me through the steps that need me.
 
-- Nombre: `weppa`
-- Transporte: Streamable HTTP
-- Dirección: `https://mcp.weppa.co/mcp`
-- Autenticación: OAuth. Inicias sesión en tu navegador, eliges la cuenta y el permiso («Solo mirar»
-  viene marcado) y pulsas «Autorizar». No hace falta ninguna clave.
+Your agent installs the skill and the MCP server with the commands below and only asks you to sign
+in to Weppa and authorize.
 
-No pegues contraseñas, claves ni códigos en el chat del agente: no hacen falta. Ves y revocas cada
-acceso en https://visor.weppa.co/agent/tokens.
+## The Weppa MCP server
 
-## Instalación
+- Name: `weppa`
+- Transport: Streamable HTTP
+- URL: `https://mcp.weppa.co/mcp`
+- Authentication: OAuth, no API key.
+
+## Install
 
 ### Claude Code
 
-El plugin instala la skill y el MCP de una vez:
+The plugin installs the skill and the MCP server in one step:
 
 ```sh
 claude plugin marketplace add weppa-cloud/skills
 claude plugin install weppa@weppa
 ```
 
-Después, en Claude Code, escribe `/reload-plugins` (o abre una sesión nueva), luego `/mcp`, elige
-`plugin:weppa:weppa` e inicia sesión. No uses `npx skills` ni `claude mcp add` para Weppa: el plugin
-ya trae las dos cosas.
+Then, in Claude Code, type `/reload-plugins` (or open a new session), then `/mcp`, pick
+`plugin:weppa:weppa` and sign in. Do not use `npx skills` or `claude mcp add` for Weppa: the plugin
+already brings both.
 
-### Codex, Cursor, OpenCode, VS Code y otros
+### Codex, Cursor, OpenCode, VS Code and others
 
-Primero la skill:
+First the skill:
 
 ```sh
 (cd "$(mktemp -d)" && npx -y skills@1.7.4 add weppa-cloud/skills --skill '*' --yes --global)
 ```
 
-Con la versión fija y desde una carpeta vacía, `npx` no usa un `skills` que traiga tu proyecto.
+With a pinned version and an empty folder, `npx` does not pick up a `skills` package from your project.
 
-Después el MCP, en la configuración de tu agente. La sesión se inicia sola la primera vez que el
-agente usa Weppa, o con el comando de inicio de sesión de tu herramienta.
+Then the MCP server, in your agent's configuration. Sign-in starts on its own the first time the
+agent uses Weppa, or with your tool's login command.
 
 **Codex:**
 
@@ -71,7 +81,7 @@ codex mcp add weppa --url https://mcp.weppa.co/mcp
 codex mcp login weppa
 ```
 
-**Cursor** (`~/.cursor/mcp.json`, dentro de `mcpServers`):
+**Cursor** (`~/.cursor/mcp.json`, inside `mcpServers`):
 
 ```json
 "weppa": { "url": "https://mcp.weppa.co/mcp" }
@@ -83,50 +93,62 @@ codex mcp login weppa
 code --add-mcp '{"name":"weppa","type":"http","url":"https://mcp.weppa.co/mcp"}'
 ```
 
-**OpenCode** (`~/.config/opencode/opencode.json`, dentro de `mcp`), y después `opencode mcp auth weppa`:
+**OpenCode** (`~/.config/opencode/opencode.json`, inside `mcp`), then `opencode mcp auth weppa`:
 
 ```json
 "weppa": { "type": "remote", "url": "https://mcp.weppa.co/mcp", "enabled": true, "oauth": {} }
 ```
 
-### Sin instalar nada
+### Without installing anything
 
-Si tu agente no permite instalar skills (por ejemplo, Claude en la web o ChatGPT), conecta solo el
-MCP: el servidor sirve la misma skill en `skill://use-weppa/SKILL.md`, con los mismos bytes que este
-repositorio.
+If your agent cannot install skills (for example, Claude on the web or ChatGPT), connect only the
+MCP server: it serves the same skill at `skill://use-weppa/SKILL.md`, byte for byte as in this
+repository.
 
-## Actualizar
+## Update
 
-- **Claude Code:** `claude plugin marketplace update weppa` y `claude plugin update weppa@weppa`, o
-  activa la actualización automática del marketplace en `/plugin` → Marketplaces.
-- **`npx skills`:** vuelve a correr el comando de arriba, tal cual.
+- **Claude Code:** `claude plugin marketplace update weppa` and `claude plugin update weppa@weppa`, or
+  turn on marketplace auto-update in `/plugin` → Marketplaces.
+- **`npx skills`:** run the command above again, as is.
 
-Cada versión del plugin dice qué skill trae: `.claude-plugin/plugin.json` lleva la versión
-(`0.3.18`) y el digest de `skills/use-weppa/SKILL.md` (`sha256:92a9df78e6e3e37568a741c5e4bb83e4ec18a72c1c48d462a0d2c1581095d42d`). Es el mismo digest
-con que el MCP anuncia `skill://use-weppa/SKILL.md`: si coinciden, tienes la misma skill.
+Each plugin version says which skill it ships: `.claude-plugin/plugin.json` carries the version
+(`0.3.19`) and the digest of `skills/use-weppa/SKILL.md` (`sha256:fe951d916e2fa5d2a9f84ce8301e30b27afcd552f9a5c78829c991cca8e711f0`). It is the same digest
+the MCP server announces for `skill://use-weppa/SKILL.md`: if they match, you have the same skill.
 
-## Prueba rápida
+## Quick test
 
-Con el MCP conectado, pregúntale a tu agente:
+With the MCP server connected, ask your agent:
 
-- «¿Cómo están mis apps?»
-- «Mi app no carga: revisa qué pasa.»
-- «Haz una copia de mi app.»
+- «How are my apps doing?»
+- «My app is down: check what is going on.»
+- «Back up my app.»
 
-Si responde que no tiene permiso (401), inicia sesión de nuevo en el MCP `weppa`. Si una acción se
-niega (403) con «Solo mirar», autoriza de nuevo con «Operar».
+If it answers that it has no permission (401), sign in to the `weppa` MCP server again. If an
+action is denied (403) with «Solo mirar», authorize again with «Operar».
 
-## Contenido
+## Contents
 
-| Ruta | Qué es |
+| Path | What it is |
 |---|---|
-| `skills/use-weppa/SKILL.md` | La skill |
-| `.mcp.json` | El MCP de Weppa para el plugin (OAuth, sin claves) |
-| `.claude-plugin/` | Plugin y marketplace de Claude Code |
-| `.codex-plugin/`, `.agents/plugins/` | Plugin y marketplace de Codex |
-| `.cursor-plugin/` | Plugin de Cursor |
-| `evals/scenarios.md` | Los flujos que certificamos |
+| `skills/use-weppa/SKILL.md` | The skill (in Spanish) |
+| `.mcp.json` | The Weppa MCP server for the plugin (OAuth, no keys) |
+| `.claude-plugin/` | Claude Code plugin and marketplace |
+| `.codex-plugin/`, `.agents/plugins/` | Codex plugin and marketplace |
+| `.cursor-plugin/` | Cursor plugin |
+| `evals/scenarios.md` | The flows we certify |
 
-## Licencia
+## Español
 
-[Apache-2.0](LICENSE). Versión 0.3.18.
+Skill y plugin para que tu agente opere las apps de tu cuenta de Weppa por el MCP de Weppa
+(`https://mcp.weppa.co/mcp`), con OAuth y sin claves. La skill `use-weppa` está en español. Para instalar, usa los
+mismos comandos de arriba.
+
+- El plugin solo se conecta a `https://mcp.weppa.co/mcp`; no lee claves de tu equipo ni envía datos a terceros, y
+  actúa solo en la cuenta que autorizaste.
+- No pegues contraseñas, claves ni códigos en el chat del agente: no hacen falta. Ves y revocas cada
+  acceso en https://visor.weppa.co/agent/tokens.
+- Para actualizar con `npx skills`, vuelve a correr el comando de arriba, tal cual.
+
+## License
+
+[Apache-2.0](LICENSE). Version 0.3.19.
