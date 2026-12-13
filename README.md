@@ -112,7 +112,7 @@ repository.
 - **`npx skills`:** run the command above again, as is.
 
 Each plugin version says which skill it ships: `.claude-plugin/plugin.json` carries the version
-(`0.3.21`) and the digest of `skills/use-weppa/SKILL.md` (`sha256:9350a3c98278d5586376dbd8e6c6f1d40f5825b6767cecaf9437513703d21bfa`). It is the same digest
+(`0.3.22`) and the digest of `skills/use-weppa/SKILL.md` (`sha256:c9a4ffc371c865e4b13c4b002f8a5d5da368386d6ab665042da8dbe51b609d91`). It is the same digest
 the MCP server announces for `skill://use-weppa/SKILL.md`: if they match, you have the same skill.
 
 ## Quick test
@@ -151,4 +151,4 @@ mismos comandos de arriba.
 
 ## License
 
-[Apache-2.0](LICENSE). Version 0.3.21.
+[Apache-2.0](LICENSE). Version 0.3.22.

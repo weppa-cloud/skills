@@ -86,6 +86,18 @@ La etiqueta `appcell.app/recipe` identifica la receta, si existe; sus manifiesto
 | **Subir de tamaño una app** | Confirma el dueño si cobra. `weppa_app_resize` con cobro queda `pending`; relee. No escribas un pedido `resize`: no existe |
 <!-- capacidades:fin -->
 
+## Traer una app desde GitHub (Lovable, Replit, Bolt)
+
+Es «Crear» con «Tu propio proyecto» (`app.create-custom`). Weppa no construye: la imagen la construye el GitHub del dueño.
+
+1. Detecta el marco y dile qué hallaste. Solo estático, sin servidor, variables ni sesión: ofrece Weppa Site, sin imagen. Vite/React: `npm ci && npm run build` y `dist/` servido en el 8080 sin privilegios, con respaldo a `index.html`. Next.js: salida `standalone` (agrégala si falta) y `node server.js` en el 8080. Otro Node con `scripts.start`: `npm start` con `PORT=8080`. Ninguno: no crees nada y explícalo.
+2. Variables, antes del alta. `VITE_*` y `NEXT_PUBLIC_*` se graban al construir y quedan visibles en la imagen pública: van como variables del repo en Actions; si el valor es un secreto (p. ej. `service_role` de Supabase), no construyas y explica por qué. Las que lee el servidor las carga el dueño como claves de la app; tú no lees su valor.
+3. La imagen debe ser pública en GHCR (Weppa no guarda credenciales de registro). El paquete nace privado: pide al dueño volverlo público y avísale que el código del repo sigue privado. Sin su sí, no sigas.
+4. Escribe en SU repo un `Dockerfile` y un workflow que publique la imagen, en una rama nueva con PR; no toques `main` sin su sí.
+5. Espera a Actions, lee el digest `sha256:…` y crea con esa imagen fijada por digest (`app-custom`; `app-custom-agent` si corre código de terceros). Si Actions falla, muestra el paso y no crees la app.
+
+Fuera: construir en Weppa, imágenes privadas, migrar datos y apps sin GitHub.
+
 **Lo que destruye datos o genera un cobro**: crear, restaurar y duplicar los
 preparas tú y los ejecuta una persona en el visor; borrar y subir de tamaño los hace el dueño, sin
 pedido tuyo.
