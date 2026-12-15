@@ -201,8 +201,8 @@ ofrece n8n.
   Otra app: la conectas tú (`target`, o `all: true` para todas); el dueño recibe un correo y la quita
   en Conexiones; el servidor no habilita escribir la etiqueta ni `automations-control`; para reanudar, dale `https://visor.weppa.co/ns/<app>/automations`.
   Clave de un servicio (Resend…): `weppa_app_secret_request`.
-- Antes de decir que funciona: `weppa_automations_run` con `mode: sample` y `weppa_automations_runs`;
-  si no cargó, `weppa_app_logs` dice `weppa.runtime.rejected`. Con horario, dile cada cuánto corre.
+- Antes de decir que funciona: `weppa_automations_run` con `mode: sample` y lee la ejecución en `weppa_automations_runs`;
+  solo entonces dile al dueño que funciona y qué registró, sin «debe»; si no cargó, `weppa_app_logs` dice `weppa.runtime.rejected`. Con horario, dile cada cuánto corre.
 
 **Lab gratis** (`weppa_free_tier_create`): Dile al dueño: es una prueba gratis para probar la app antes de pagar; se apaga solo y se borra si no se usa; no tiene copia diaria. Cupos: MCP. Sin cupo de encendidos, espera a que se libere un lugar; mientras se crea no se elimina (`app_provisioning`): díselo.
 
