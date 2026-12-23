@@ -16,8 +16,8 @@ With the `use-weppa` skill, your agent can:
 ## What the plugin connects to and sends
 
 - **One connection only:** the Weppa MCP server at `https://mcp.weppa.co/mcp`, over HTTPS, signed in with OAuth.
-  You sign in in your browser, choose the account and the permission («Solo mirar», read-only, is
-  preselected) and authorize. No API key is needed.
+  You sign in in your browser, choose the account and the permission («Operar», which allows making
+  changes, is preselected; you can choose «Solo mirar», read-only) and authorize. No API key is needed.
 - **Links for you to confirm:** the skill gives you links to `visor.weppa.co`, where you confirm in
   your browser what deletes data or costs money.
 - **No local credentials, no third parties:** the plugin does not read keys, tokens or environment
@@ -112,7 +112,7 @@ repository.
 - **`npx skills`:** run the command above again, as is.
 
 Each plugin version says which skill it ships: `.claude-plugin/plugin.json` carries the version
-(`0.3.24`) and the digest of `skills/use-weppa/SKILL.md` (`sha256:7f0e4dd977e1338c12008d5763d59948f6f3d3d953f40297d58946751812c03c`). It is the same digest
+(`0.3.25`) and the digest of `skills/use-weppa/SKILL.md` (`sha256:7f0e4dd977e1338c12008d5763d59948f6f3d3d953f40297d58946751812c03c`). It is the same digest
 the MCP server announces for `skill://use-weppa/SKILL.md`: if they match, you have the same skill.
 
 ## Quick test
@@ -151,4 +151,4 @@ mismos comandos de arriba.
 
 ## License
 
-[Apache-2.0](LICENSE). Version 0.3.24.
+[Apache-2.0](LICENSE). Version 0.3.25.
