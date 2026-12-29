@@ -84,7 +84,7 @@ codex mcp login weppa
 **Cursor** (`~/.cursor/mcp.json`, inside `mcpServers`):
 
 ```json
-"weppa": { "url": "https://mcp.weppa.co/mcp" }
+"weppa": {"url": "https://mcp.weppa.co/mcp"}
 ```
 
 **VS Code** (GitHub Copilot):
@@ -112,7 +112,7 @@ repository.
 - **`npx skills`:** run the command above again, as is.
 
 Each plugin version says which skill it ships: `.claude-plugin/plugin.json` carries the version
-(`0.3.25`) and the digest of `skills/use-weppa/SKILL.md` (`sha256:7f0e4dd977e1338c12008d5763d59948f6f3d3d953f40297d58946751812c03c`). It is the same digest
+(`0.3.26`) and the digest of `skills/use-weppa/SKILL.md` (`sha256:d2348efe80e45813341639691952dea7a31a156e63e0af653e78064adad17500`). It is the same digest
 the MCP server announces for `skill://use-weppa/SKILL.md`: if they match, you have the same skill.
 
 ## Quick test
@@ -151,4 +151,4 @@ mismos comandos de arriba.
 
 ## License
 
-[Apache-2.0](LICENSE). Version 0.3.25.
+[Apache-2.0](LICENSE). Version 0.3.26.
