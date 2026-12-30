@@ -188,6 +188,8 @@ Declarar, publicar, disponibilidad y `target`: `app-weppa-site-guia-integracione
 
 ## Automatizaciones, Lab y Personas
 
+**Avisar si una app se cae**: `weppa_owner_alerts {action: "set", app_down: true}`; una Automatización solo si lleva condiciones propias u otro canal.
+
 **Automatizaciones** es para tareas cortas; si hay que esperar horas,
 una aprobación a mitad de camino, un servicio con inicio de sesión (Google Sheets) o un lote largo,
 ofrece n8n.

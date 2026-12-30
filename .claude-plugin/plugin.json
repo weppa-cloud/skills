@@ -1,7 +1,7 @@
 {
   "name": "weppa",
   "displayName": "Weppa",
-  "version": "0.3.26",
+  "version": "0.3.27",
   "description": "Deploy and operate your Weppa apps, websites and automations from Claude: status, logs, domains, backups and account-scoped actions.",
   "author": {
     "name": "Weppa",
@@ -26,7 +26,7 @@
   "metadata": {
     "skills": {
       "use-weppa": {
-        "digest": "sha256:d2348efe80e45813341639691952dea7a31a156e63e0af653e78064adad17500"
+        "digest": "sha256:786e9ad0bc2dc287e25c923cc21654d3cf3d8104a90aadd11faf20cffdab2769"
       }
     }
   }
