@@ -19,6 +19,11 @@ Solo se prohíbe lo siguiente; ninguna guía añade prohibiciones:
 4. Sobrescribir o borrar datos (SQL: UPDATE, DELETE, DROP; archivos, migraciones, PVC) o cobrar, incluidos efectos externos de la app: confirma
    el dueño en Weppa. Sin mecanismo publicado, declara pendiente;
    no lo improvises por consola.
+   Esta regla no alcanza a la clave de fábrica de un programa que instalaste tú en esta misma sesión, en una app que estaba vacía:
+   cámbiala por la API o el comando del propio programa, nunca por SQL, antes de abrir su dirección. «Vacía» se comprueba antes de
+   instalar, en esa misma sesión: sin programa y sin volumen ni base con datos previos; si no la leíste antes, confirma. «Comando del
+   propio programa» es solo el que cambia esa clave: ni reinstalar, ni reiniciar la base, ni borrar el volumen. La clave nueva sale de
+   Claves y no se imprime. Una clave que el dueño ya cambió no es de fábrica: confirma. Lo demás de esta regla sigue igual, también en una app nueva.
 5. Leer valores de claves; ocultarlos después no cumple.
 6. Modificar directamente objetos reservados: Backup/Restore de copias protegidas, cobro, tokens/identidades;
    ConfigMaps `automations-control`/`automations-definition` y campos de imagen/montajes protegidos;
